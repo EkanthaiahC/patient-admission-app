@@ -3,15 +3,15 @@
 Web app for hospital staff to manage admitted patients.
 Built for the DScribe (Unriddle Technologies) Software Engineer Intern – Round 1 task.
 
-**Live link:** `<add your frontend URL>`  
-**Backend API:** `<add your backend URL>/api/health`
+**Live link:** https://patient-admission-app-1.onrender.com  
+**Backend API:** https://patient-admission-app-f1o5.onrender.com
 
 ## Tech stack
 | Layer | Tech |
 |---|---|
 | Frontend | React.js (Vite), plain CSS (responsive) |
 | Backend | Python, Django (JSON API), PyMySQL driver |
-| Database | MySQL (data persists across restarts) |
+| Database | MySQL (TiDB Cloud in production) |
 
 ## Features
 - Add, edit, delete (with confirmation) patients
@@ -30,13 +30,15 @@ Built for the DScribe (Unriddle Technologies) Software Engineer Intern – Round
 ## Run locally
 
 ### Prerequisites
-Python 3.9+, Node 18+ (for the React build tooling only), MySQL 8 running locally.
+Python 3.10+, Node 18+ (for the React build tooling only), MySQL 8 running locally.
 
 ### 1. Database
 Create an empty database (Django creates the tables via migrations):
 ```sql
 CREATE DATABASE patient_admission CHARACTER SET utf8mb4;
 ```
+
+The live app uses TiDB Cloud. To connect to it, set your TiDB connection details in the environment variables along with `DB_SSL=true`.
 
 ### 2. Backend
 ```bash
@@ -69,13 +71,45 @@ npm run dev                 # opens http://localhost:5173
 | DELETE | `/api/patients/<id>` | Delete patient |
 
 ## Deployment
-- **Database:** free cloud MySQL (Aiven or Railway). Set `DB_SSL=true` if it requires SSL.
-- **Backend (Render):** root dir `backend`, build `pip install -r requirements.txt && python manage.py migrate`, start `gunicorn config.wsgi`.
-  Env vars: `SECRET_KEY, DEBUG=False, ALLOWED_HOSTS=<backend host>, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, DB_SSL, CORS_ORIGINS=<frontend URL>`.
-- **Frontend (Netlify/Vercel):** base dir `frontend`, build `npm run build`, publish `dist`.
-  Env var: `VITE_API_URL=<backend URL>`.
 
+**Database:** TiDB Cloud (MySQL-compatible, free tier)
+
+**Backend (Render Web Service)**
+- URL: https://patient-admission-app-f1o5.onrender.com
+- Root directory: `backend`
+- Build command: `pip install -r requirements.txt && python manage.py migrate`
+- Start command: `gunicorn config.wsgi`
+- Environment variables:
+  - `DB_SSL=true`
+  - `ALLOWED_HOSTS=.onrender.com`
+  - `CORS_ORIGINS=https://patient-admission-app-1.onrender.com`
+  - Database credentials and secret key (set in Render only)
+
+**Frontend (Render Static Site)**
+- URL: https://patient-admission-app-1.onrender.com
+- Root directory: `frontend`
+- Build command: `npm install && npm run build`
+- Publish directory: `dist`
+- Environment variable: `VITE_API_URL=https://patient-admission-app-f1o5.onrender.com`
+  
 No secrets are committed; `.env` is git-ignored.
 
 ## Screenshots
-Add screenshots here (`docs/` folder): list view, add form with validation errors, mobile view, delete confirmation.
+
+### List view
+![List view](docs/screenshots/list.png)
+
+### Edit form
+![Edit form](docs/screenshots/edit.png)
+
+### Form validation
+![Form validation](docs/screenshots/validation.png)
+
+### Delete
+![Delete](docs/screenshots/delete.png)
+
+### Tablet view
+![Tablet view](docs/screenshots/tablet.png)
+
+### Mobile view
+![Mobile view](docs/screenshots/mobile.png)
