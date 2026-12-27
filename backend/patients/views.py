@@ -39,7 +39,7 @@ def patient_list(request):
         search = request.GET.get("search", "").strip()
         if search:
             qs = qs.filter(name__icontains=search)
-        for field in ("ward", "department", "doctor", "status"):
+        for field in ("ward", "department", "doctor", "status", "gender"):
             value = request.GET.get(field, "").strip()
             if value:
                 qs = qs.filter(**{field: value})

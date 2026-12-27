@@ -68,6 +68,14 @@ def validate_patient(data):
                 errors["admission_date"] = "Admission date cannot be in the future."
         except ValueError:
             errors["admission_date"] = "Admission date must be a valid date (YYYY-MM-DD)."
+            
+    #phone 
+    phone =str(data.get("phone", ""))
+    if phone:
+        if not re.match(r'^\+?\d{10,15}$', phone):
+            errors["phone"] = "Phone number must be 10 digits, optionally starting with +."
+    else:
+        phone = ""
 
     # Status (optional, defaults to Admitted)
     status = data.get("status", "Admitted")
@@ -86,4 +94,5 @@ def validate_patient(data):
         "doctor": data["doctor"],
         "admission_date": adm_date,
         "status": status,
+        "phone": phone
     }
