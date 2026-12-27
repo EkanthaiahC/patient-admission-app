@@ -12,7 +12,7 @@ class Patient(models.Model):
     status = models.CharField(max_length=20, default="Admitted")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    phone=models.CharField(max_length=15, default="")
+    
 
     class Meta:
         ordering = ["-admission_date", "-id"]
@@ -28,5 +28,5 @@ class Patient(models.Model):
             "doctor": self.doctor,
             "admission_date": self.admission_date.isoformat(),
             "status": self.status,
-            "phone": self.phone
+            
         }
